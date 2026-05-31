@@ -13,3 +13,8 @@ vitest.config.ts
 package-test.js
 vsce_output.log
 scripts
+esbuild.config.js
+pnpm-lock.yaml
+out/extension/core/
+out/extension/editor/
+out/shared/
