@@ -3,7 +3,8 @@ import { ArchitectureEditorProvider } from './editor/ArchitectureEditorProvider'
 
 export function activate(context: vscode.ExtensionContext) {
   // 注册自定义编辑器
-  context.subscriptions.push(ArchitectureEditorProvider.register(context))
+  const provider = new ArchitectureEditorProvider(context)
+  context.subscriptions.push(ArchitectureEditorProvider.register(context, provider))
 
   // 注册打开编辑器命令
   context.subscriptions.push(
@@ -18,36 +19,17 @@ export function activate(context: vscode.ExtensionContext) {
     })
   )
 
-  // 保存当前活跃的编辑器webview引用
-  let activeWebview: vscode.Webview | undefined
-
-  // 注册自定义编辑器时保存webview引用
+  // 快捷键命令：保存
   context.subscriptions.push(
-    vscode.window.registerCustomEditorProvider(
-      'arch-flow.architectureEditor',
-      {
-        resolveCustomTextEditor: async (document, webviewPanel, token) => {
-          activeWebview = webviewPanel.webview
-          const provider = new ArchitectureEditorProvider(context)
-          await provider.resolveCustomTextEditor(document, webviewPanel, token)
-          webviewPanel.onDidDispose(() => {
-            if (activeWebview === webviewPanel.webview) {
-              activeWebview = undefined
-            }
-          })
-        }
-      },
-      {
-        webviewOptions: { retainContextWhenHidden: true },
-        supportsMultipleEditorsPerDocument: false
-      }
-    )
+    vscode.commands.registerCommand('arch-flow.save', async () => {
+      await provider.saveActiveDocument()
+    })
   )
 
   // 快捷键命令：自适应窗口
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.zoomToFit', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'zoomToFit',
         timestamp: Date.now()
       })
@@ -57,7 +39,7 @@ export function activate(context: vscode.ExtensionContext) {
   // 快捷键命令：导出PNG
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.exportPNG', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'exportPNG',
         timestamp: Date.now()
       })
@@ -67,7 +49,7 @@ export function activate(context: vscode.ExtensionContext) {
   // 快捷键命令：切换编辑模式
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.toggleEditMode', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'toggleEditMode',
         timestamp: Date.now()
       })
@@ -77,7 +59,7 @@ export function activate(context: vscode.ExtensionContext) {
   // 快捷键命令：撤销
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.undo', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'undo',
         timestamp: Date.now()
       })
@@ -87,7 +69,7 @@ export function activate(context: vscode.ExtensionContext) {
   // 快捷键命令：重做
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.redo', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'redo',
         timestamp: Date.now()
       })
@@ -97,7 +79,7 @@ export function activate(context: vscode.ExtensionContext) {
   // 快捷键命令：自动布局
   context.subscriptions.push(
     vscode.commands.registerCommand('arch-flow.autoLayout', () => {
-      activeWebview?.postMessage({
+      provider.postMessageToActiveWebview({
         type: 'autoLayout',
         timestamp: Date.now()
       })

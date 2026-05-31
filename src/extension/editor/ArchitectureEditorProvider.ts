@@ -5,8 +5,13 @@ import { parseYaml, stringifyYaml } from '../core/yamlParser'
 import { ArchitectureConfig, Message, UpdateConfigMessage } from '../../shared/types'
 
 export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvider {
-  public static register(context: vscode.ExtensionContext): vscode.Disposable {
-    const provider = new ArchitectureEditorProvider(context)
+  private activeWebview: vscode.Webview | undefined
+  private activeDocument: vscode.TextDocument | undefined
+  private readonly diagnosticCollection = vscode.languages.createDiagnosticCollection('arch-flow')
+
+  constructor(private readonly context: vscode.ExtensionContext) {}
+
+  public static register(context: vscode.ExtensionContext, provider: ArchitectureEditorProvider): vscode.Disposable {
     return vscode.window.registerCustomEditorProvider(
       'arch-flow.architectureEditor',
       provider,
@@ -20,15 +25,34 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
     )
   }
 
-  private readonly diagnosticCollection = vscode.languages.createDiagnosticCollection('arch-flow')
+  /**
+   * 保存活跃的文档
+   */
+  public async saveActiveDocument(): Promise<void> {
+    if (this.activeDocument) {
+      await this.activeDocument.save()
+    }
+  }
 
-  constructor(private readonly context: vscode.ExtensionContext) {}
+  /**
+   * 发送消息到活跃的 Webview
+   */
+  public postMessageToActiveWebview(message: any): Thenable<boolean> {
+    if (this.activeWebview) {
+      return this.postMessage(this.activeWebview, message)
+    }
+    return Promise.resolve(false)
+  }
 
   public async resolveCustomTextEditor(
     document: vscode.TextDocument,
     webviewPanel: vscode.WebviewPanel,
     _token: vscode.CancellationToken
   ): Promise<void> {
+    this.activeWebview = webviewPanel.webview
+    this.activeDocument = document
+    vscode.commands.executeCommand('setContext', 'archFlowEditorFocused', true)
+
     // 配置 Webview
     webviewPanel.webview.options = {
       enableScripts: true,
@@ -82,11 +106,23 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
       }
     )
 
+    // 视图状态变更
+    const viewStateSubscription = webviewPanel.onDidChangeViewState(e => {
+      vscode.commands.executeCommand('setContext', 'archFlowEditorFocused', e.webviewPanel.visible)
+    })
+
     // 面板关闭清理
     webviewPanel.onDidDispose(() => {
       changeDocumentSubscription.dispose()
       changeThemeSubscription.dispose()
       messageSubscription.dispose()
+      viewStateSubscription.dispose()
+      
+      if (this.activeWebview === webviewPanel.webview) {
+        this.activeWebview = undefined
+        this.activeDocument = undefined
+        vscode.commands.executeCommand('setContext', 'archFlowEditorFocused', false)
+      }
     })
 
     // 初始加载数据

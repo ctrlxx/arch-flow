@@ -10,8 +10,8 @@ nodes:
     label: API 网关
     description: 统一入口，流量分发、认证鉴权
     position:
-      x: 67.30746434966467
-      y: 110.05924173856472
+      x: -170.3192943907978
+      y: 252.90229334097756
   - id: user-service
     type: service
     label: 用户服务
@@ -78,22 +78,29 @@ nodes:
     label: 新节点
     description: ""
     position:
-      x: -128.24215234527375
-      y: 128.12601349099347
+      x: -144.19022865032528
+      y: 135.92922458973595
   - id: node-1780221942060
     type: middleware
     label: 新节点
     description: ""
     position:
-      x: 107.24234116854191
-      y: 15.085540128003235
+      x: 83.51999188472564
+      y: 36.26620913141062
   - id: node-1780221964596
     type: cdn
     label: 新节点
     description: ""
     position:
-      x: 271.86091143731056
-      y: -21.896281516112012
+      x: 263.38864383594756
+      y: -61.715939242517905
+  - id: node-1780224406954
+    type: external
+    label: 新节点
+    description: ""
+    position:
+      x: -128.33593706496535
+      y: -76.02145877614612
 
 edges:
   - id: gateway-user

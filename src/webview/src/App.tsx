@@ -152,7 +152,7 @@ function App() {
   }, [reactFlow, postMessage])
 
   /**
-   * 接收主线程消息
+   * 接收主线程消息和监听键盘事件
    */
   useEffect(() => {
     let vscodeApi: any
@@ -213,9 +213,25 @@ function App() {
       }
     }
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === 's') {
+        event.preventDefault()
+        event.stopPropagation()
+        // 发送保存命令给扩展
+        postMessage({
+          type: 'saveConfig',
+          timestamp: Date.now()
+        })
+      }
+    }
+
     window.addEventListener('message', handleMessage)
-    return () => window.removeEventListener('message', handleMessage)
-  }, [setNodes, setEdges])
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('message', handleMessage)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [setNodes, setEdges, postMessage])
 
   /**
    * 节点变更同步到主线程

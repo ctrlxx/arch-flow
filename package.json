@@ -48,9 +48,19 @@
         "command": "arch-flow.openEditor",
         "title": "Arch Flow: 打开架构图编辑器",
         "icon": "$(hierarchy)"
+      },
+      {
+        "command": "arch-flow.save",
+        "title": "Arch Flow: 保存架构图"
       }
     ],
     "keybindings": [
+      {
+        "command": "arch-flow.save",
+        "key": "ctrl+s",
+        "mac": "cmd+s",
+        "when": "archFlowEditorFocused"
+      },
       {
         "command": "arch-flow.zoomToFit",
         "key": "ctrl+0",
