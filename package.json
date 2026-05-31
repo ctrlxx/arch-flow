@@ -1,0 +1,128 @@
+{
+  "name": "arch-flow",
+  "displayName": "Arch Flow - 架构图可视化编辑器",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zack/arch-flow.git"
+  },
+  "description": "基于YAML配置的架构图可视化与实时编辑VS Code扩展，采用React Flow 12构建",
+  "publisher": "zack",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onCommand:arch-flow.openEditor",
+    "onCustomEditor:arch-flow.architectureEditor"
+  ],
+  "main": "./out/extension/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "arch-flow.architectureEditor",
+        "displayName": "架构图编辑器",
+        "selector": [
+          {
+            "filenamePattern": "*.architecture.yaml"
+          },
+          {
+            "filenamePattern": "*.architecture.yml"
+          },
+          {
+            "filenamePattern": "arch.yaml"
+          },
+          {
+            "filenamePattern": "arch.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "arch-flow.openEditor",
+        "title": "Arch Flow: 打开架构图编辑器",
+        "icon": "$(hierarchy)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "arch-flow.zoomToFit",
+        "key": "ctrl+0",
+        "mac": "cmd+0",
+        "when": "archFlowEditorFocused"
+      },
+      {
+        "command": "arch-flow.exportPNG",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "archFlowEditorFocused"
+      },
+      {
+        "command": "arch-flow.toggleEditMode",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "archFlowEditorFocused"
+      },
+      {
+        "command": "arch-flow.undo",
+        "key": "ctrl+z",
+        "mac": "cmd+z",
+        "when": "archFlowEditorFocused"
+      },
+      {
+        "command": "arch-flow.redo",
+        "key": "ctrl+y",
+        "mac": "cmd+shift+z",
+        "when": "archFlowEditorFocused"
+      },
+      {
+        "command": "arch-flow.autoLayout",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "archFlowEditorFocused"
+      }
+    ]
+  },
+  "scripts": {
+    "build:extension": "tsc -p tsconfig.extension.json",
+    "build:webview": "vite build",
+    "build": "pnpm run build:extension && pnpm run build:webview",
+    "watch:extension": "tsc -w -p tsconfig.extension.json",
+    "watch:webview": "vite build --watch",
+    "dev": "pnpm run watch:extension & pnpm run watch:webview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "node scripts/package.js",
+    "publish": "pnpm exec vsce publish --no-yarn --allow-missing-repository"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.0.0",
+    "@types/dagre": "^0.7.54",
+    "@xyflow/react": "^12.3.2",
+    "ajv": "^8.16.0",
+    "lodash": "^4.17.21",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uuid": "^9.0.1",
+    "yaml": "^2.4.5"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.6",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/uuid": "^9.0.8",
+    "@types/vscode": "^1.80.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@vscode/vsce": "^2.29.0",
+    "typescript": "^5.5.2",
+    "vite": "^5.3.2",
+    "vitest": "^1.6.0"
+  }
+}

@@ -1,0 +1,144 @@
+version: 1.0.0
+metadata:
+  name: 微服务架构示例
+  description: 电商平台微服务架构示意图
+  author: Arch Flow
+  createdAt: 2026-05-31
+nodes:
+  - id: user-gateway
+    type: network
+    label: API 网关
+    description: 统一入口，流量分发、认证鉴权
+    position:
+      x: 100
+      y: 100
+
+  - id: user-service
+    type: service
+    label: 用户服务
+    description: 用户管理、认证授权
+    position:
+      x: 300
+      y: 50
+
+  - id: order-service
+    type: service
+    label: 订单服务
+    description: 订单创建、支付、状态管理
+    position:
+      x: 300
+      y: 150
+
+  - id: product-service
+    type: service
+    label: 商品服务
+    description: 商品信息、库存管理
+    position:
+      x: 300
+      y: 250
+
+  - id: payment-service
+    type: service
+    label: 支付服务
+    description: 支付渠道对接、交易记录
+    position:
+      x: 550
+      y: 50
+
+  - id: logistics-service
+    type: service
+    label: 物流服务
+    description: 物流对接、配送跟踪
+    position:
+      x: 550
+      y: 150
+
+  - id: user-db
+    type: database
+    label: 用户数据库
+    position:
+      x: 100
+      y: 250
+
+  - id: order-db
+    type: database
+    label: 订单数据库
+    position:
+      x: 100
+      y: 350
+
+  - id: redis
+    type: middleware
+    label: Redis 缓存
+    description: 热点数据缓存、会话存储
+    position:
+      x: 550
+      y: 250
+
+  - id: mq
+    type: middleware
+    label: 消息队列
+    description: 异步通信、流量削峰
+    position:
+      x: 550
+      y: 350
+
+edges:
+  - id: gateway-user
+    source: user-gateway
+    target: user-service
+    label: 请求路由
+    animated: true
+
+  - id: gateway-order
+    source: user-gateway
+    target: order-service
+    label: 请求路由
+    animated: true
+
+  - id: gateway-product
+    source: user-gateway
+    target: product-service
+    label: 请求路由
+    animated: true
+
+  - id: order-payment
+    source: order-service
+    target: payment-service
+    label: 调用
+    style:
+      stroke: '#85d185'
+      strokeWidth: 3
+
+  - id: order-logistics
+    source: order-service
+    target: logistics-service
+    label: 调用
+    style:
+      stroke: '#85d185'
+      strokeWidth: 3
+
+  - id: user-db-access
+    source: user-service
+    target: user-db
+    label: 读写
+    style:
+      strokeDasharray: '5,5'
+
+  - id: order-db-access
+    source: order-service
+    target: order-db
+    label: 读写
+    style:
+      strokeDasharray: '5,5'
+
+  - id: service-redis
+    source: product-service
+    target: redis
+    label: 缓存读写
+
+  - id: service-mq
+    source: order-service
+    target: mq
+    label: 消息发送
+    animated: true

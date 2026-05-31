@@ -1,0 +1,15 @@
+node_modules
+src
+tsconfig.*.json
+vite.config.ts
+vitest.config.ts
+.gitignore
+.prettierrc
+.eslintrc
+*.log
+.vscode
+.idea
+.DS_Store
+package-test.js
+vsce_output.log
+scripts
