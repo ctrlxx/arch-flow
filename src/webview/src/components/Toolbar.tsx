@@ -37,15 +37,6 @@ export default function Toolbar({ onUndo, onRedo, onAutoLayout, onExportPNG, onS
       ]
     },
     {
-      label: '生成',
-      items: [
-        { icon: '📇', label: '生成卡片', action: () => console.log('生成卡片') },
-        { icon: '📝', label: '生成笔记', action: () => console.log('生成笔记') },
-        { icon: '📄', label: '生成摘要', action: () => console.log('生成摘要') },
-        { icon: '🧠', label: '生成思维导图', action: () => console.log('生成思维导图') }
-      ]
-    },
-    {
       label: '操作',
       items: [
         { icon: '↩️', label: '撤销', action: onUndo },

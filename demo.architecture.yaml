@@ -11,90 +11,90 @@ nodes:
     label: API 网关
     description: 统一入口，流量分发、认证鉴权
     position:
-      x: -170.3192943907978
-      y: 252.90229334097756
+      x: -442.3756637335107
+      y: 483.02811076194916
   - id: user-service
     type: service
     label: 用户服务
     description: 用户管理、认证授权
     position:
-      x: 300
-      y: 50
+      x: 75.87092935777176
+      y: 85.5946238658992
   - id: order-service
     type: service
     label: 订单服务
     description: 订单创建、支付、状态管理
     position:
-      x: 300
-      y: 150
+      x: 33.51323567887442
+      y: 326.10931205821066
   - id: product-service
     type: service
     label: 商品服务
     description: 商品信息、库存管理
     position:
-      x: 300
-      y: 250
+      x: 52.9006539367773
+      y: 570.5066963111015
   - id: payment-service
     type: service
     label: 支付服务
     description: 支付渠道对接、交易记录
     position:
-      x: 550
-      y: 50
+      x: 576
+      y: 2
   - id: logistics-service
     type: service
     label: 物流服务
     description: 物流对接、配送跟踪
     position:
-      x: 550
-      y: 150
+      x: 788
+      y: 134
   - id: user-db
     type: database
     label: 用户数据库
     position:
-      x: 83.23459710239213
-      y: 219.82227478430588
+      x: 323.2579557195831
+      y: -93.73425150173554
   - id: order-db
     type: database
     label: 订单数据库
     position:
-      x: 100
-      y: 351.24974258460225
+      x: 433.97047579402533
+      y: 708.7800167947902
   - id: redis
     type: middleware
     label: Redis 缓存
     description: 热点数据缓存、会话存储
     position:
-      x: 550
-      y: 250
+      x: 616
+      y: 274
   - id: mq
     type: middleware
     label: 消息队列
     description: 异步通信、流量削峰
     position:
-      x: 466.2672468316475
-      y: 408.73790147630694
+      x: 636.2672468316475
+      y: 530.7379014763069
   - id: node-1780221910127
     type: service
     label: 新节点
     description: ""
     position:
-      x: -110.41119093731993
-      y: 56.810103201222674
+      x: 1021.5888090626801
+      y: -5.189896798777326
   - id: node-1780221942060
     type: middleware
     label: 新节点
     description: ""
     position:
-      x: 66.83337807311693
-      y: -120.17079535242122
+      x: 101.98905556490959
+      y: -104.0996284990303
   - id: node-1780221964596
     type: cdn
     label: 新节点
     description: ""
     position:
       x: 312.2451434563563
-      y: -27.516389508231814
+      y: 66.82805202916119
   - id: node-1780224406954
     type: external
     label: 新节点
@@ -123,27 +123,38 @@ nodes:
     position:
       x: 77.10407845196127
       y: -236.95472211235133
+  - id: node-1780239592638
+    type: service
+    label: 新节点
+    description: ""
+    position:
+      x: 908.451074829789
+      y: -123.8834720657894
 
 edges:
   - id: gateway-user
     source: user-gateway
     target: user-service
     label: 请求路由
+    type: default
     animated: true
   - id: gateway-order
     source: user-gateway
     target: order-service
     label: 请求路由
+    type: default
     animated: true
   - id: gateway-product
     source: user-gateway
     target: product-service
     label: 请求路由
+    type: default
     animated: true
   - id: order-payment
     source: order-service
     target: payment-service
     label: 调用
+    type: default
     style:
       stroke: "#85d185"
       strokeWidth: 3
@@ -151,6 +162,7 @@ edges:
     source: order-service
     target: logistics-service
     label: 调用
+    type: default
     style:
       stroke: "#85d185"
       strokeWidth: 3
@@ -158,22 +170,34 @@ edges:
     source: user-service
     target: user-db
     label: 读写
+    type: default
     style:
       strokeDasharray: 5,5
   - id: order-db-access
     source: order-service
     target: order-db
     label: 读写
+    type: default
     style:
       strokeDasharray: 5,5
   - id: service-redis
     source: product-service
     target: redis
     label: 缓存读写
+    type: default
   - id: service-mq
     source: order-service
     target: mq
     label: 消息发送
+    type: default
     animated: true
+  - id: edge-1780244146634
+    source: payment-service
+    target: node-1780239592638
+    type: default
+    style:
+      stroke: "#64748b"
+      strokeWidth: 2
+    animated: false
 styles: {}
 settings: {}

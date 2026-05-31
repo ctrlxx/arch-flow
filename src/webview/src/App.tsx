@@ -41,6 +41,16 @@ const nodeTypes = {
   external: CustomNode
 }
 
+// 默认边类型配置
+const defaultEdgeOptions = {
+  type: 'smoothstep',
+  animated: false,
+  style: {
+    stroke: '#64748b',
+    strokeWidth: 2
+  }
+}
+
 function App() {
   const reactFlowWrapper = useRef<HTMLDivElement>(null)
   const [reactFlowInstance, setReactFlowInstance] = useState<any>(null)
@@ -547,6 +557,7 @@ function App() {
         onDragOver={onDragOver}
         onDrop={onDrop}
         nodeTypes={nodeTypes}
+        defaultEdgeOptions={defaultEdgeOptions}
         nodesDraggable={isEditMode}
         nodesConnectable={isEditMode}
         elementsSelectable={isEditMode}

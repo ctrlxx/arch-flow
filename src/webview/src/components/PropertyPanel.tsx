@@ -67,17 +67,11 @@ export default function PropertyPanel({ element, onPropertyChange, onClose }: Pr
 
   return (
     <div className="property-panel">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+      <div className="property-panel-header">
         <h3>{isNode ? '节点属性' : '连线属性'}</h3>
         <button
           onClick={onClose}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--vscode-foreground)',
-            cursor: 'pointer',
-            fontSize: 16
-          }}
+          className="property-panel-close"
         >
           ×
         </button>
@@ -150,9 +144,8 @@ export default function PropertyPanel({ element, onPropertyChange, onClose }: Pr
             <label>连线颜色</label>
             <input
               type="color"
-              value={lineColor.startsWith('#') ? lineColor : '#cccccc'}
+              value={lineColor.startsWith('#') ? lineColor : '#94a3b8'}
               onChange={e => { setLineColor(e.target.value); handleApply() }}
-              style={{ height: 32, padding: 2 }}
             />
           </div>
 
@@ -167,14 +160,14 @@ export default function PropertyPanel({ element, onPropertyChange, onClose }: Pr
             />
           </div>
 
-          <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="form-group form-group-checkbox">
             <input
               type="checkbox"
               id="animated"
               checked={animated}
               onChange={e => { setAnimated(e.target.checked); handleApply() }}
             />
-            <label htmlFor="animated" style={{ margin: 0 }}>流动动画</label>
+            <label htmlFor="animated">流动动画</label>
           </div>
         </>
       )}

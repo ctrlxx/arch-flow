@@ -3,17 +3,17 @@
  */
 export default function NodeLibrary() {
   const nodeTypes = [
-    { type: 'service', label: '微服务', color: '#3794ff' },
-    { type: 'database', label: '数据库', color: '#cca700' },
-    { type: 'storage', label: '对象存储', color: '#85d185' },
-    { type: 'network', label: '网关/负载均衡', color: '#ff8800' },
-    { type: 'middleware', label: '消息队列', color: '#c586c0' },
-    { type: 'cache', label: '缓存服务', color: '#4ec9b0' },
-    { type: 'cdn', label: 'CDN/静态资源', color: '#dcdcaa' },
-    { type: 'kubernetes', label: 'K8S集群', color: '#326ce5' },
-    { type: 'function', label: 'Serverless函数', color: '#ff7800' },
-    { type: 'external', label: '外部依赖', color: '#d16969' },
-    { type: 'custom', label: '自定义节点', color: 'var(--vscode-icon-foreground)' }
+    { type: 'service', label: '微服务', color: '#3b82f6' },
+    { type: 'database', label: '数据库', color: '#f59e0b' },
+    { type: 'storage', label: '对象存储', color: '#10b981' },
+    { type: 'network', label: '网关/负载均衡', color: '#f97316' },
+    { type: 'middleware', label: '消息队列', color: '#8b5cf6' },
+    { type: 'cache', label: '缓存服务', color: '#06b6d4' },
+    { type: 'cdn', label: 'CDN/静态资源', color: '#84cc16' },
+    { type: 'kubernetes', label: 'K8S集群', color: '#2563eb' },
+    { type: 'function', label: 'Serverless函数', color: '#ea580c' },
+    { type: 'external', label: '外部依赖', color: '#dc2626' },
+    { type: 'custom', label: '自定义节点', color: '#64748b' }
   ]
 
   const onDragStart = (event: React.DragEvent, nodeType: string) => {
@@ -35,7 +35,7 @@ export default function NodeLibrary() {
             onDragStart={e => onDragStart(e, nodeType.type)}
             style={{
               borderColor: nodeType.color,
-              backgroundColor: `${nodeType.color}20`
+              backgroundColor: `${nodeType.color}25`,
             }}
           >
             <span className="node-item-color" style={{ backgroundColor: nodeType.color }}></span>
@@ -44,8 +44,8 @@ export default function NodeLibrary() {
         ))}
       </div>
       <div className="node-library-actions">
-        <button className="action-button primary">添加新节点</button>
-        <button className="action-button">自定义节点</button>
+        <button className="action-button primary"><span>添加新节点</span></button>
+        <button className="action-button"><span>自定义节点</span></button>
       </div>
     </div>
   )
