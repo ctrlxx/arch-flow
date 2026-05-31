@@ -33,6 +33,14 @@ body {
 
 .react-flow__minimap {
   background-color: var(--vscode-sideBar-background);
+  transform: translateZ(0);
+  will-change: auto;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.react-flow__minimap:hover {
+  opacity: 1;
 }
 
 .react-flow__controls {

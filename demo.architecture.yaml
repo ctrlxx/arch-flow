@@ -78,8 +78,8 @@ nodes:
     label: 新节点
     description: ""
     position:
-      x: -144.19022865032528
-      y: 135.92922458973595
+      x: -133.97121945808922
+      y: 122.92321289052637
   - id: node-1780221942060
     type: middleware
     label: 新节点
@@ -97,7 +97,7 @@ nodes:
   - id: node-1780224406954
     type: external
     label: 新节点
-    description: ""
+    description: "12333222"
     position:
       x: -128.33593706496535
       y: -76.02145877614612

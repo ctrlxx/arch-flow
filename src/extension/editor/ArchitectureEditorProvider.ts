@@ -8,6 +8,7 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
   private activeWebview: vscode.Webview | undefined
   private activeDocument: vscode.TextDocument | undefined
   private readonly diagnosticCollection = vscode.languages.createDiagnosticCollection('arch-flow')
+  private isUpdatingDocument = false // 防止循环更新的标志位
 
   constructor(private readonly context: vscode.ExtensionContext) {}
 
@@ -65,7 +66,7 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
 
     // 文档变更监听
     const changeDocumentSubscription = vscode.workspace.onDidChangeTextDocument(e => {
-      if (e.document.uri.toString() === document.uri.toString()) {
+      if (e.document.uri.toString() === document.uri.toString() && !this.isUpdatingDocument) {
         this.updateWebview(webviewPanel.webview, document)
       }
     })
@@ -193,24 +194,33 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
   private async updateConfig(document: vscode.TextDocument, message: UpdateConfigMessage): Promise<void> {
     if (!message.syncToFile) return
 
-    const content = document.getText()
-    const { config: existingConfig, yamlDoc } = parseYaml(content)
+    this.isUpdatingDocument = true // 设置标志位，防止循环更新
 
-    if (!existingConfig) return
+    try {
+      const content = document.getText()
+      const { config: existingConfig, yamlDoc } = parseYaml(content)
 
-    const updatedConfig = { ...existingConfig, ...message.config }
+      if (!existingConfig) return
 
-    // 序列化YAML，保留原格式与注释
-    const newContent = stringifyYaml(updatedConfig, yamlDoc)
+      const updatedConfig = { ...existingConfig, ...message.config }
 
-    // 写入文档
-    const edit = new vscode.WorkspaceEdit()
-    const fullRange = new vscode.Range(
-      document.positionAt(0),
-      document.positionAt(content.length)
-    )
-    edit.replace(document.uri, fullRange, newContent)
-    await vscode.workspace.applyEdit(edit)
+      // 序列化YAML，保留原格式与注释
+      const newContent = stringifyYaml(updatedConfig, yamlDoc)
+
+      // 写入文档
+      const edit = new vscode.WorkspaceEdit()
+      const fullRange = new vscode.Range(
+        document.positionAt(0),
+        document.positionAt(content.length)
+      )
+      edit.replace(document.uri, fullRange, newContent)
+      await vscode.workspace.applyEdit(edit)
+    } finally {
+      // 延迟重置标志位，确保文档变更事件已处理
+      setTimeout(() => {
+        this.isUpdatingDocument = false
+      }, 100)
+    }
   }
 
   /**

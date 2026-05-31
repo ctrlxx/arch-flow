@@ -535,7 +535,7 @@ function App() {
       >
         <Background />
         <Controls />
-        <MiniMap />
+        <MiniMap pannable zoomable ariaLabel="缩略图" />
       </ReactFlow>
       {isEditMode && selectedElement && (
         <PropertyPanel
