@@ -23,21 +23,30 @@ export default function NodeLibrary() {
 
   return (
     <div className="node-library">
-      <h3>节点库</h3>
-      {nodeTypes.map(nodeType => (
-        <div
-          key={nodeType.type}
-          className="node-item"
-          draggable
-          onDragStart={e => onDragStart(e, nodeType.type)}
-          style={{
-            borderLeft: `3px solid ${nodeType.color}`,
-            paddingLeft: 12
-          }}
-        >
-          {nodeType.label}
-        </div>
-      ))}
+      <div className="node-library-header">
+        <h3>节点库</h3>
+      </div>
+      <div className="node-grid">
+        {nodeTypes.map(nodeType => (
+          <div
+            key={nodeType.type}
+            className="node-item"
+            draggable
+            onDragStart={e => onDragStart(e, nodeType.type)}
+            style={{
+              borderColor: nodeType.color,
+              backgroundColor: `${nodeType.color}20`
+            }}
+          >
+            <span className="node-item-color" style={{ backgroundColor: nodeType.color }}></span>
+            <span className="node-item-label">{nodeType.label}</span>
+          </div>
+        ))}
+      </div>
+      <div className="node-library-actions">
+        <button className="action-button primary">添加新节点</button>
+        <button className="action-button">自定义节点</button>
+      </div>
     </div>
   )
 }

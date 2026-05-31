@@ -1,3 +1,4 @@
+# 微服务架构示例
 version: 1.0.0
 metadata:
   name: 微服务架构示例
@@ -58,7 +59,7 @@ nodes:
     label: 订单数据库
     position:
       x: 100
-      y: 350
+      y: 351.24974258460225
   - id: redis
     type: middleware
     label: Redis 缓存
@@ -71,36 +72,57 @@ nodes:
     label: 消息队列
     description: 异步通信、流量削峰
     position:
-      x: 550
-      y: 350
+      x: 466.2672468316475
+      y: 408.73790147630694
   - id: node-1780221910127
     type: service
     label: 新节点
     description: ""
     position:
-      x: -133.97121945808922
-      y: 122.92321289052637
+      x: -110.41119093731993
+      y: 56.810103201222674
   - id: node-1780221942060
     type: middleware
     label: 新节点
     description: ""
     position:
-      x: 83.51999188472564
-      y: 36.26620913141062
+      x: 66.83337807311693
+      y: -120.17079535242122
   - id: node-1780221964596
     type: cdn
     label: 新节点
     description: ""
     position:
-      x: 263.38864383594756
-      y: -61.715939242517905
+      x: 312.2451434563563
+      y: -27.516389508231814
   - id: node-1780224406954
     type: external
     label: 新节点
     description: "12333222"
     position:
-      x: -128.33593706496535
-      y: -76.02145877614612
+      x: -197.16821903785137
+      y: -104.18011958323585
+  - id: node-1780227747153
+    type: function
+    label: 新节点
+    description: ""
+    position:
+      x: 432.6287521738034
+      y: -102.26991923771479
+  - id: node-1780227756936
+    type: middleware
+    label: 新节点
+    description: ""
+    position:
+      x: 466.72667078154893
+      y: -177.8175558138026
+  - id: node-1780228863916
+    type: storage
+    label: 新节点
+    description: ""
+    position:
+      x: 77.10407845196127
+      y: -236.95472211235133
 
 edges:
   - id: gateway-user
@@ -153,5 +175,5 @@ edges:
     target: mq
     label: 消息发送
     animated: true
-styles: null
-settings: null
+styles: {}
+settings: {}

@@ -25,6 +25,7 @@ import { convertToReactFlowData } from '@shared/utils'
 import CustomNode from './components/CustomNode'
 import PropertyPanel from './components/PropertyPanel'
 import NodeLibrary from './components/NodeLibrary'
+import Toolbar from './components/Toolbar'
 
 const nodeTypes = {
   custom: CustomNode,
@@ -60,6 +61,16 @@ function App() {
   const postMessage = useCallback((message: Message) => {
     ;(window as any).vscodeApi?.postMessage(message)
   }, [])
+
+  /**
+   * 保存配置
+   */
+  const handleSave = useCallback(() => {
+    postMessage({
+      type: 'saveConfig',
+      timestamp: Date.now()
+    })
+  }, [postMessage])
 
   /**
    * 保存历史记录
@@ -513,6 +524,15 @@ function App() {
 
   return (
     <div className="app-container" ref={reactFlowWrapper}>
+      {isEditMode && (
+        <Toolbar
+          onUndo={handleUndo}
+          onRedo={handleRedo}
+          onAutoLayout={handleAutoLayout}
+          onExportPNG={handleExportPNG}
+          onSave={handleSave}
+        />
+      )}
       {isEditMode && <NodeLibrary />}
       <ReactFlow
         nodes={nodes}
