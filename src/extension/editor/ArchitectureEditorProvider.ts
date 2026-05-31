@@ -215,6 +215,9 @@ export class ArchitectureEditorProvider implements vscode.CustomTextEditorProvid
       )
       edit.replace(document.uri, fullRange, newContent)
       await vscode.workspace.applyEdit(edit)
+      
+      // 自动保存文档
+      await document.save()
     } finally {
       // 延迟重置标志位，确保文档变更事件已处理
       setTimeout(() => {

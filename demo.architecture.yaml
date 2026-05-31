@@ -11,125 +11,69 @@ nodes:
     label: API 网关
     description: 统一入口，流量分发、认证鉴权
     position:
-      x: -442.3756637335107
-      y: 483.02811076194916
+      x: 0
+      y: 240
   - id: user-service
     type: service
     label: 用户服务
     description: 用户管理、认证授权
     position:
-      x: 75.87092935777176
-      y: 85.5946238658992
+      x: 223.09994173696734
+      y: 704.2811813744761
   - id: order-service
     type: service
     label: 订单服务
     description: 订单创建、支付、状态管理
     position:
-      x: 33.51323567887442
-      y: 326.10931205821066
+      x: 330
+      y: 320
   - id: product-service
     type: service
     label: 商品服务
     description: 商品信息、库存管理
     position:
-      x: 52.9006539367773
-      y: 570.5066963111015
+      x: 330
+      y: 0
   - id: payment-service
     type: service
     label: 支付服务
     description: 支付渠道对接、交易记录
     position:
-      x: 576
-      y: 2
+      x: 660
+      y: 640
   - id: logistics-service
     type: service
     label: 物流服务
     description: 物流对接、配送跟踪
     position:
-      x: 788
-      y: 134
+      x: 660
+      y: 480
   - id: user-db
     type: database
     label: 用户数据库
     position:
-      x: 323.2579557195831
-      y: -93.73425150173554
+      x: 660
+      y: 800
   - id: order-db
     type: database
     label: 订单数据库
     position:
-      x: 433.97047579402533
-      y: 708.7800167947902
+      x: 660
+      y: 320
   - id: redis
     type: middleware
     label: Redis 缓存
     description: 热点数据缓存、会话存储
     position:
-      x: 616
-      y: 274
+      x: 660
+      y: 0
   - id: mq
     type: middleware
     label: 消息队列
     description: 异步通信、流量削峰
     position:
-      x: 636.2672468316475
-      y: 530.7379014763069
-  - id: node-1780221910127
-    type: service
-    label: 新节点
-    description: ""
-    position:
-      x: 1021.5888090626801
-      y: -5.189896798777326
-  - id: node-1780221942060
-    type: middleware
-    label: 新节点
-    description: ""
-    position:
-      x: 101.98905556490959
-      y: -104.0996284990303
-  - id: node-1780221964596
-    type: cdn
-    label: 新节点
-    description: ""
-    position:
-      x: 312.2451434563563
-      y: 66.82805202916119
-  - id: node-1780224406954
-    type: external
-    label: 新节点
-    description: "12333222"
-    position:
-      x: -197.16821903785137
-      y: -104.18011958323585
-  - id: node-1780227747153
-    type: function
-    label: 新节点
-    description: ""
-    position:
-      x: 432.6287521738034
-      y: -102.26991923771479
-  - id: node-1780227756936
-    type: middleware
-    label: 新节点
-    description: ""
-    position:
-      x: 466.72667078154893
-      y: -177.8175558138026
-  - id: node-1780228863916
-    type: storage
-    label: 新节点
-    description: ""
-    position:
-      x: 77.10407845196127
-      y: -236.95472211235133
-  - id: node-1780239592638
-    type: service
-    label: 新节点
-    description: ""
-    position:
-      x: 908.451074829789
-      y: -123.8834720657894
+      x: 660
+      y: 160
 
 edges:
   - id: gateway-user
@@ -191,13 +135,5 @@ edges:
     label: 消息发送
     type: default
     animated: true
-  - id: edge-1780244146634
-    source: payment-service
-    target: node-1780239592638
-    type: default
-    style:
-      stroke: "#64748b"
-      strokeWidth: 2
-    animated: false
 styles: {}
 settings: {}
